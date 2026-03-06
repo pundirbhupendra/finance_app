@@ -1,0 +1,82 @@
+# Fastlane configuration for automated builds and releases
+
+default_platform(:android)
+
+platform :android do
+  desc "Build development APK"
+  lane :build_dev do
+    gradle(
+      task: "assemble",
+      flavor: "dev",
+      build_type: "Release"
+    )
+  end
+
+  desc "Build staging APK"
+  lane :build_staging do
+    gradle(
+      task: "assemble",
+      flavor: "staging",
+      build_type: "Release"
+    )
+  end
+
+  desc "Build production APK"
+  lane :build_prod do
+    gradle(
+      task: "assemble",
+      flavor: "prod",
+      build_type: "Release"
+    )
+  end
+
+  desc "Deploy to Play Store internal track"
+  lane :deploy_internal do
+    gradle(
+      task: "bundle",
+      flavor: "prod",
+      build_type: "Release"
+    )
+    
+    upload_to_play_store(
+      track: "internal",
+      aab: "build/app/outputs/bundle/prodRelease/app-prod-release.aab"
+    )
+  end
+end
+
+platform :ios do
+  desc "Build development IPA"
+  lane :build_dev do
+    build_app(
+      scheme: "dev",
+      export_method: "development"
+    )
+  end
+
+  desc "Build staging IPA"
+  lane :build_staging do
+    build_app(
+      scheme: "staging",
+      export_method: "ad-hoc"
+    )
+  end
+
+  desc "Build production IPA"
+  lane :build_prod do
+    build_app(
+      scheme: "prod",
+      export_method: "app-store"
+    )
+  end
+
+  desc "Deploy to TestFlight"
+  lane :deploy_testflight do
+    build_app(
+      scheme: "prod",
+      export_method: "app-store"
+    )
+    
+    upload_to_testflight
+  end
+end
