@@ -1,0 +1,63 @@
+name: core
+description: Core package with shared business logic, networking, storage, and sync infrastructure
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Networking
+  dio: ^5.4.0
+  connectivity_plus: ^6.0.0
+  
+  # Local Storage
+  drift: ^2.27.0
+  sqlite3_flutter_libs: ^0.5.0
+  path_provider: ^2.1.0
+  path: ^1.9.0
+  flutter_secure_storage: ^9.0.0
+  
+  # Dependency Injection
+  get_it: ^7.6.0
+  injectable: ^2.3.0
+  
+  # Functional Programming
+  dartz: ^0.10.1
+  
+  # Models & Serialization
+  freezed_annotation: ^2.4.0
+  json_annotation: ^4.8.0
+  
+  # Supabase
+  supabase_flutter: ^2.3.0
+  
+  # Utilities
+  equatable: ^2.0.5
+  uuid: ^4.3.0
+  intl: ^0.19.0
+  logger: ^2.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  
+  # Code Generation
+  build_runner: ^2.4.0
+  freezed: ^2.5.0
+  json_serializable: ^6.7.0
+  injectable_generator: ^2.4.0
+  drift_dev: ^2.27.0
+  
+  # Testing
+  mocktail: ^1.0.0
+  
+  # Linting
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

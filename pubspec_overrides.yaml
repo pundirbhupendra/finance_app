@@ -1,0 +1,8 @@
+# melos_managed_dependency_overrides: core,features,shared_ui
+dependency_overrides:
+  core:
+    path: packages/core
+  features:
+    path: packages/features
+  shared_ui:
+    path: packages/shared_ui

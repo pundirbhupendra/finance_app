@@ -11,6 +11,14 @@ dependencies:
   flutter:
     sdk: flutter
 
+  # Internal packages
+  core:
+    path: packages/core
+  shared_ui:
+    path: packages/shared_ui
+  features:
+    path: packages/features
+
   # State Management
   flutter_bloc: ^8.1.0
 
@@ -21,12 +29,16 @@ dependencies:
   get_it: ^7.6.0
   injectable: ^2.3.0
 
-  # Firebase (for analytics and crashlytics)
+  # Supabase
+  supabase_flutter: ^2.3.0
+
+  # Firebase (optional - for analytics and crashlytics)
   # firebase_core: ^2.24.0
   # firebase_analytics: ^10.7.0
   # firebase_crashlytics: ^3.4.0
 
 dev_dependencies:
+  melos: ^6.0.0
   flutter_test:
     sdk: flutter
 
