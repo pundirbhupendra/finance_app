@@ -52,8 +52,8 @@ Design system and reusable components:
 
 Feature modules with MVVM + DDD structure:
 
-- **Expense**: Full CRUD with category management
-- **Lend/borro**: Lend/borrow tracking with status management
+- **Expense**: Full CRUD with category management, including receipt scanning in the expense form screen via Gemini AI. The scanner auto-fills amount, date, category, and merchant name/note from receipt images, while the monthly details screen provides spending breakdowns and category.
+- **Lend/borrow**: Lend/borrow tracking with status management
 - **Auth**: Supabase authentication (to be implemented)
 
 Each feature follows this structure:
