@@ -5,6 +5,7 @@ export 'src/expense/domain/entities/expense.dart';
 export 'src/expense/presentation/bloc/expense_bloc.dart';
 export 'src/expense/presentation/screens/expense_list_screen.dart';
 export 'src/expense/presentation/screens/expense_form_screen.dart';
+export 'src/expense/presentation/screens/month_details_screen.dart';
 
 // Injection
 export 'src/infrastructure/di/injection.dart';

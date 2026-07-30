@@ -13,12 +13,9 @@ class AppTheme {
         brightness: Brightness.light,
         colorScheme: const ColorScheme.light(
           primary: AppColors.primary,
-          onPrimary: Colors.white,
           secondary: AppColors.secondary,
           onSecondary: Colors.white,
           error: AppColors.error,
-          onError: Colors.white,
-          surface: AppColors.surfaceLight,
           onSurface: AppColors.textPrimaryLight,
         ),
         scaffoldBackgroundColor: AppColors.backgroundLight,

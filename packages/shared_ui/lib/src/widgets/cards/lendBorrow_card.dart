@@ -40,7 +40,7 @@ class LendBorrowCard extends StatelessWidget {
               // Avatar
               CircleAvatar(
                 radius: 24,
-                backgroundColor: _getStatusColor(isPending).withOpacity(0.1),
+                backgroundColor: _getStatusColor(isPending).withValues(alpha: 0.1),
                 child: Icon(
                   isLent ? Icons.arrow_upward : Icons.arrow_downward,
                   color: _getStatusColor(isPending),
@@ -65,7 +65,7 @@ class LendBorrowCard extends StatelessWidget {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: _getStatusColor(isPending).withOpacity(0.1),
+                            color: _getStatusColor(isPending).withValues(alpha: 0.1),
                             borderRadius:
                                 BorderRadius.circular(AppSpacing.radiusXs),
                           ),
@@ -89,7 +89,7 @@ class LendBorrowCard extends StatelessWidget {
                                         .textTheme
                                         .bodySmall
                                         ?.color
-                                        ?.withOpacity(0.6),
+                                        ?.withValues(alpha: 0.6),
                                   ),
                         ),
                       ],

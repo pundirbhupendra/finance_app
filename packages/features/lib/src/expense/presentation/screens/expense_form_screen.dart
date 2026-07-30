@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:core/core.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:shared_ui/shared_ui.dart';
 import 'package:uuid/uuid.dart';
 
+import 'package:features/src/expense/data/services/gemini_receipt_scanner.dart';
 import 'package:features/src/expense/domain/entities/expense.dart';
 import 'package:features/src/expense/presentation/bloc/expense_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -24,10 +28,13 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
   final _formKey = GlobalKey<FormState>();
   final _amountController = TextEditingController();
   final _noteController = TextEditingController();
+  final _imagePicker = ImagePicker();
 
   String _selectedCategory = 'Food';
   DateTime _selectedDate = DateTime.now();
-  bool _isLoading = false;
+  final bool _isLoading = false;
+  File? _receiptImage;
+  bool _isScanningReceipt = false;
 
   final List<String> _categories = [
     'Food',
@@ -72,6 +79,51 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
     }
   }
 
+  Future<void> _pickAndScanReceipt(ImageSource source) async {
+    final image = await _imagePicker.pickImage(
+      source: source,
+      imageQuality: 85,
+      maxWidth: 2048,
+    );
+    if (image == null || !mounted) return;
+
+    final receipt = File(image.path);
+    setState(() {
+      _receiptImage = receipt;
+      _isScanningReceipt = true;
+    });
+
+    try {
+      final result = await GeminiReceiptScanner().scan(receipt);
+      if (!mounted) return;
+
+      setState(() {
+        if (result.amount != null) {
+          _amountController.text = result.amount!.toStringAsFixed(2);
+        }
+        if (result.date != null) _selectedDate = result.date!;
+        if (result.category != null && _categories.contains(result.category)) {
+          _selectedCategory = result.category!;
+        }
+        if (result.merchantName != null && _noteController.text.trim().isEmpty) {
+          _noteController.text = result.merchantName!;
+        }
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Receipt details added to the form.')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not scan receipt: $error')),
+      );
+         print('Error scanning receipt: $error');
+    } finally {
+      if (mounted) setState(() => _isScanningReceipt = false);
+    }
+  }
+
   void _saveExpense() {
     if (!_formKey.currentState!.validate()) return;
 
@@ -86,6 +138,7 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
       category: _selectedCategory,
       date: _selectedDate,
       note: _noteController.text.isEmpty ? null : _noteController.text,
+      receiptUrl: widget.expense?.receiptUrl,
       createdAt: widget.expense?.createdAt ?? DateTime.now(),
       updatedAt: DateTime.now(),
     );
@@ -143,6 +196,53 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
+            Text(
+              'Scan receipt',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            if (_receiptImage != null) ...[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(AppSpacing.sm),
+                child: Image.file(
+                  _receiptImage!,
+                  height: 160,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+            ],
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _isScanningReceipt
+                        ? null
+                        : () => _pickAndScanReceipt(ImageSource.camera),
+                    icon: const Icon(Icons.camera_alt_outlined),
+                    label: const Text('Camera'),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _isScanningReceipt
+                        ? null
+                        : () => _pickAndScanReceipt(ImageSource.gallery),
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: const Text('Gallery'),
+                  ),
+                ),
+              ],
+            ),
+            if (_isScanningReceipt) ...[
+              const SizedBox(height: AppSpacing.sm),
+              const LinearProgressIndicator(),
+              const SizedBox(height: AppSpacing.sm),
+              const Text('Reading receipt with AI...'),
+            ],
+            const SizedBox(height: AppSpacing.md),
             AmountInput(
               label: 'Amount',
               controller: _amountController,
@@ -162,7 +262,7 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 DropdownButtonFormField<String>(
-                  value: _selectedCategory,
+                  initialValue: _selectedCategory,
                   decoration: const InputDecoration(
                     prefixIcon: Icon(Icons.category),
                   ),

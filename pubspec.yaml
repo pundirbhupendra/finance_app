@@ -23,7 +23,7 @@ dependencies:
   flutter_bloc: ^8.1.0
 
   # Navigation
-  auto_route: ^8.0.0
+  auto_route: ^11.1.0
 
   # Dependency Injection
   get_it: ^7.6.0
@@ -31,6 +31,7 @@ dependencies:
 
   # Supabase
   supabase_flutter: ^2.3.0
+  json_annotation: ^4.11.0
 
   # Firebase (optional - for analytics and crashlytics)
   # firebase_core: ^2.24.0
@@ -38,13 +39,13 @@ dependencies:
   # firebase_crashlytics: ^3.4.0
 
 dev_dependencies:
-  melos: ^6.0.0
+  melos: ^8.2.2
   flutter_test:
     sdk: flutter
 
   # Code Generation
   build_runner: ^2.4.0
-  auto_route_generator: ^8.0.0
+  auto_route_generator: ^10.4.0
   injectable_generator: ^2.4.0
 
   # Testing
@@ -53,7 +54,8 @@ dev_dependencies:
   mocktail: ^1.0.0
 
   # Linting
-  flutter_lints: ^4.0.0
+  flutter_lints: ^6.0.0
+  json_serializable: ^6.13.0
 
 flutter:
   uses-material-design: true
@@ -69,3 +71,31 @@ flutter:
   #         weight: 600
   #       - asset: fonts/Inter-Bold.ttf
   #         weight: 700
+
+# Melos 7+ reads workspace automation from the root pubspec.yaml.
+melos:
+  scripts:
+    analyze:
+      run: melos exec -- flutter analyze .
+      description: Run flutter analyze in all packages.
+    format:
+      run: melos exec -- dart format --set-exit-if-changed .
+      description: Format all packages.
+    format:fix:
+      run: melos exec -- dart format .
+      description: Format all packages (fix mode).
+    test:
+      run: melos exec --dir-exists=test -- flutter test --no-pub --coverage
+      description: Run flutter test in all packages.
+    test:integration:
+      run: melos exec --dir-exists=integration_test -- flutter test integration_test
+      description: Run integration tests.
+    codegen:
+      run: melos exec --depends-on=build_runner -- flutter pub run build_runner build --delete-conflicting-outputs
+      description: Run code generation in packages that use build_runner.
+    codegen:watch:
+      run: melos exec --depends-on=build_runner -- flutter pub run build_runner watch --delete-conflicting-outputs
+      description: Watch and run code generation in packages that use build_runner.
+    clean:
+      run: melos exec -- flutter clean
+      description: Clean all packages.

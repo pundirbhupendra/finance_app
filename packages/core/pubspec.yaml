@@ -30,7 +30,7 @@ dependencies:
   dartz: ^0.10.1
   
   # Models & Serialization
-  freezed_annotation: ^2.4.0
+  freezed_annotation: ^3.0.0
   json_annotation: ^4.8.0
   
   # Supabase
@@ -48,7 +48,7 @@ dev_dependencies:
   
   # Code Generation
   build_runner: ^2.4.0
-  freezed: ^2.5.0
+  freezed: ^3.0.0
   json_serializable: ^6.7.0
   injectable_generator: ^2.4.0
   drift_dev: ^2.27.0

@@ -1,12 +1,11 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:json_annotation/json_annotation.dart';
 
 part 'expense_dto.freezed.dart';
 part 'expense_dto.g.dart';
 
 /// Expense data transfer object
 @freezed
-class ExpenseDto with _$ExpenseDto {
+abstract class ExpenseDto with _$ExpenseDto {
   const factory ExpenseDto({
     required String id,
     @JsonKey(name: 'user_id') required String userId,

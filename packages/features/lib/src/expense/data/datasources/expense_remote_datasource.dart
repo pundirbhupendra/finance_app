@@ -31,13 +31,13 @@ class ExpenseRemoteDataSource {
   Future<ExpenseDto> createExpense(ExpenseDto dto) async {
     final response = await _supabase.from('expenses').insert(dto.toJson()).select().single();
 
-    return ExpenseDto.fromJson(response as Map<String, dynamic>);
+    return ExpenseDto.fromJson(response);
   }
 
   Future<ExpenseDto> updateExpense(ExpenseDto dto) async {
     final response = await _supabase.from('expenses').update(dto.toJson()).eq('id', dto.id).select().single();
 
-    return ExpenseDto.fromJson(response as Map<String, dynamic>);
+    return ExpenseDto.fromJson(response);
   }
 
   Future<void> deleteExpense(String id) async {

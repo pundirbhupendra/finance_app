@@ -2,7 +2,7 @@ part of 'expense_bloc.dart';
 
 /// Expense events
 @freezed
-class ExpenseEvent with _$ExpenseEvent {
+abstract class ExpenseEvent with _$ExpenseEvent {
   const factory ExpenseEvent.loadExpenses({
     int? limit,
     int? offset,

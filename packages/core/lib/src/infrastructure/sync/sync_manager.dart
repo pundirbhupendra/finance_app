@@ -94,7 +94,7 @@ class SyncManager {
             AppLogger.d('   - Item ID: ${item.id}');
             AppLogger.d('   - Entity: ${item.entityType} (${item.entityId})');
             AppLogger.d(
-                '   - Reason: Contains invalid UUID placeholder "current-user-id"');
+                '   - Reason: Contains invalid UUID placeholder "current-user-id"',);
 
             await _database.delete(_database.syncQueue).delete(item);
             continue;
@@ -143,11 +143,11 @@ class SyncManager {
     final handler = _handlers[item.entityType];
     if (handler == null) {
       AppLogger.w(
-          'No sync handler registered for entity type: ${item.entityType}');
+          'No sync handler registered for entity type: ${item.entityType}',);
       return;
     }
 
-    final Map<String, dynamic> data =
+    final data =
         jsonDecode(item.data) as Map<String, dynamic>;
 
     await handler.syncItem(

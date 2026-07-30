@@ -51,7 +51,7 @@ class ApiClient {
   /// POST request
   Future<Response<T>> post<T>(
     String path, {
-    dynamic data,
+    data,
     Map<String, dynamic>? queryParameters,
     Options? options,
     CancelToken? cancelToken,
@@ -72,7 +72,7 @@ class ApiClient {
   /// PUT request
   Future<Response<T>> put<T>(
     String path, {
-    dynamic data,
+    data,
     Map<String, dynamic>? queryParameters,
     Options? options,
     CancelToken? cancelToken,
@@ -93,7 +93,7 @@ class ApiClient {
   /// DELETE request
   Future<Response<T>> delete<T>(
     String path, {
-    dynamic data,
+    data,
     Map<String, dynamic>? queryParameters,
     Options? options,
     CancelToken? cancelToken,

@@ -1,7 +1,7 @@
 part of 'expense_bloc.dart';
 
 @freezed
-class ExpenseState with _$ExpenseState {
+abstract class ExpenseState with _$ExpenseState {
   const factory ExpenseState.initial() = _Initial;
   const factory ExpenseState.loading() = _Loading;
   const factory ExpenseState.loaded(List<Expense> expenses) = _Loaded;

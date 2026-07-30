@@ -5,6 +5,7 @@ import 'package:shared_ui/shared_ui.dart';
 
 import 'package:features/src/expense/presentation/bloc/expense_bloc.dart';
 import 'package:features/src/expense/presentation/screens/expense_form_screen.dart';
+import 'package:features/src/expense/presentation/screens/month_details_screen.dart';
 
 class ExpenseListScreen extends StatelessWidget {
   const ExpenseListScreen({super.key});
@@ -15,6 +16,20 @@ class ExpenseListScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Expenses'),
         actions: [
+          IconButton(
+            tooltip: 'Monthly details',
+            icon: const Icon(Icons.bar_chart_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => BlocProvider.value(
+                    value: context.read<ExpenseBloc>(),
+                    child: const MonthDetailsScreen(),
+                  ),
+                ),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.filter_list),
             onPressed: () {
@@ -44,7 +59,7 @@ class ExpenseListScreen extends StatelessWidget {
                         color: Theme.of(context)
                             .colorScheme
                             .onSurface
-                            .withOpacity(0.3),
+                            .withValues(alpha: 0.3),
                       ),
                       const SizedBox(height: 16),
                       Text(

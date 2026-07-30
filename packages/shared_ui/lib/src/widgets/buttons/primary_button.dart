@@ -17,8 +17,7 @@ class PrimaryButton extends StatelessWidget {
   final IconData? icon;
 
   @override
-  Widget build(BuildContext context) {
-    return SizedBox(
+  Widget build(BuildContext context) => SizedBox(
       height: AppSpacing.buttonHeight,
       width: double.infinity,
       child: ElevatedButton(
@@ -44,5 +43,4 @@ class PrimaryButton extends StatelessWidget {
               ),
       ),
     );
-  }
 }
